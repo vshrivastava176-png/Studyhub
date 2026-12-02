@@ -1333,6 +1333,74 @@ button, input, select, textarea {
   flex-wrap: wrap;
 }
 
+/* ==================== SECTION 7: STUDY TIPS ==================== */
+.tips-section {
+  background: var(--bg-page);
+  border-top: 1px solid var(--border-light);
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.tip-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.tip-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent-sky));
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.tip-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-border);
+}
+
+.tip-card:hover::before {
+  opacity: 1;
+}
+
+.tip-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.1rem;
+}
+
+.tip-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.35;
+  margin-bottom: 0.6rem;
+}
+
+.tip-desc {
+  font-size: 0.92rem;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
 /* ==================== FOOTER ==================== */
 .footer {
   background: #0f172a;
@@ -1568,7 +1636,7 @@ button, input, select, textarea {
 
 /* ==================== PRINT STYLES ==================== */
 @media print {
-  .navbar, .hero-section, .controls-toolbar, .tasks-section, .focus-section, .footer, .btn, .modal-footer {
+  .navbar, .hero-section, .controls-toolbar, .tasks-section, .focus-section, .tips-section, .footer, .btn, .modal-footer {
     display: none !important;
   }
   body, .modal-box {
